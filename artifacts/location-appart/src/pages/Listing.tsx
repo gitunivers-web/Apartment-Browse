@@ -6,6 +6,8 @@ import { Footer } from "@/components/layout/Footer";
 import { ApartmentCard } from "@/components/ui/ApartmentCard";
 import { allApartments, AMENITIES_LIST, APARTMENT_TYPES } from "@/lib/mock-data";
 
+const PER_PAGE = 12;
+
 export default function Listing() {
   const search = useSearch();
   const [, setLocation] = useLocation();
@@ -18,6 +20,7 @@ export default function Listing() {
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [onlyFurnished, setOnlyFurnished] = useState(false);
   const [onlyCharges, setOnlyCharges] = useState(false);
+  const [page, setPage] = useState(1);
 
   const switchMode = (m: "court" | "long") => {
     setRentalMode(m);
@@ -26,6 +29,7 @@ export default function Listing() {
     setSelectedAmenities([]);
     setOnlyFurnished(false);
     setOnlyCharges(false);
+    setPage(1);
     setLocation(`/appartements?mode=${m}`);
   };
 
@@ -204,17 +208,58 @@ export default function Listing() {
             <div className="flex-1">
               {filteredApartments.length > 0 ? (
                 <>
+                  {/* Result count */}
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Affichage {(page - 1) * PER_PAGE + 1}–{Math.min(page * PER_PAGE, filteredApartments.length)} sur {filteredApartments.length} logements
+                  </p>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                    {filteredApartments.map(apt => (
+                    {filteredApartments.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(apt => (
                       <ApartmentCard key={apt.id} apartment={apt} mode={rentalMode} />
                     ))}
                   </div>
-                  <div className="flex justify-center mt-12 gap-2">
-                    <button className="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors">&lt;</button>
-                    <button className="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center font-bold shadow-md">1</button>
-                    <button className="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors">2</button>
-                    <button className="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors">&gt;</button>
-                  </div>
+
+                  {/* Pagination */}
+                  {(() => {
+                    const totalPages = Math.ceil(filteredApartments.length / PER_PAGE);
+                    const pages: (number | "...")[] = [];
+                    if (totalPages <= 7) {
+                      for (let p = 1; p <= totalPages; p++) pages.push(p);
+                    } else {
+                      pages.push(1);
+                      if (page > 3) pages.push("...");
+                      for (let p = Math.max(2, page - 1); p <= Math.min(totalPages - 1, page + 1); p++) pages.push(p);
+                      if (page < totalPages - 2) pages.push("...");
+                      pages.push(totalPages);
+                    }
+                    return (
+                      <div className="flex justify-center mt-12 gap-2 flex-wrap">
+                        <button
+                          onClick={() => { setPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                          disabled={page === 1}
+                          className="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
+                        >&lt;</button>
+
+                        {pages.map((p, idx) =>
+                          p === "..." ? (
+                            <span key={`dots-${idx}`} className="w-10 h-10 flex items-center justify-center text-muted-foreground">…</span>
+                          ) : (
+                            <button
+                              key={p}
+                              onClick={() => { setPage(p as number); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                              className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold transition-colors ${page === p ? "bg-primary text-white shadow-md" : "border border-border hover:bg-muted"}`}
+                            >{p}</button>
+                          )
+                        )}
+
+                        <button
+                          onClick={() => { setPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                          disabled={page === totalPages}
+                          className="w-10 h-10 rounded-lg border border-border flex items-center justify-center hover:bg-muted transition-colors disabled:opacity-40"
+                        >&gt;</button>
+                      </div>
+                    );
+                  })()}
                 </>
               ) : (
                 <div className="text-center py-20 bg-card rounded-2xl border border-dashed border-border">
@@ -224,7 +269,7 @@ export default function Listing() {
                   <h3 className="text-2xl font-bold mb-2">Aucun résultat</h3>
                   <p className="text-muted-foreground">Modifiez vos filtres pour voir plus de logements.</p>
                   <button
-                    onClick={() => { setPriceRange(rentalMode === "long" ? 3000 : 500); setSelectedTypes([]); setSelectedAmenities([]); setOnlyFurnished(false); setOnlyCharges(false); }}
+                    onClick={() => { setPriceRange(rentalMode === "long" ? 3000 : 500); setSelectedTypes([]); setSelectedAmenities([]); setOnlyFurnished(false); setOnlyCharges(false); setPage(1); }}
                     className="mt-6 px-6 py-3 bg-primary/10 text-primary font-bold rounded-xl hover:bg-primary/20 transition-colors"
                   >
                     Réinitialiser
