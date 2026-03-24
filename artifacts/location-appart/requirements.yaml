@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For premium page transitions and scroll animations"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For merging tailwind classes efficiently"
+
+images:
+  - path: "artifacts/location-appart/public/images/logo.png"
+    description: "A minimalist, elegant real estate logo featuring a stylized 'L' and 'A' intertwined, warm terracotta color on a transparent background, luxury feel."
+    aspect_ratio: "1:1"
+  - path: "artifacts/location-appart/public/images/hero-bg.png"
+    description: "A stunning, high-end modern living room with warm sunlight streaming in, neutral earth tones, elegant furniture, perfect for a hero background overlay."
+    aspect_ratio: "16:9"
+
+notes:
+  - Mock data is used for all apartment listings and details.
+  - No backend API connections are established as per instructions.
+  - The application is a purely visual frontend demonstration of a modern luxury real estate platform.

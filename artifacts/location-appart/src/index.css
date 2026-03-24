@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Lora', serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}
+
+:root {
+  /* Warm Earth Tones - Luxury Real Estate Palette */
+  --background: 45 29% 97%; /* Warm off-white/ivory */
+  --foreground: 30 10% 15%; /* Deep warm grey/brown */
+  
+  --card: 0 0% 100%;
+  --card-foreground: 30 10% 15%;
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 10% 15%;
+  
+  --primary: 16 53% 50%; /* Warm Terracotta */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 33 19% 90%; /* Soft beige */
+  --secondary-foreground: 30 10% 15%;
+  
+  --muted: 33 19% 94%;
+  --muted-foreground: 30 5% 40%;
+  
+  --accent: 33 19% 90%;
+  --accent-foreground: 30 10% 15%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 33 15% 85%;
+  --input: 33 15% 85%;
+  --ring: 16 53% 50%;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Dark mode - Optional but good to have, sticking to warm darks */
+  --background: 30 10% 10%;
+  --foreground: 45 20% 90%;
+  
+  --card: 30 8% 14%;
+  --card-foreground: 45 20% 90%;
+  
+  --popover: 30 8% 14%;
+  --popover-foreground: 45 20% 90%;
+  
+  --primary: 16 53% 60%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 30 10% 20%;
+  --secondary-foreground: 45 20% 90%;
+  
+  --muted: 30 10% 20%;
+  --muted-foreground: 30 10% 60%;
+  
+  --accent: 30 10% 20%;
+  --accent-foreground: 45 20% 90%;
+  
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 45 20% 90%;
+  
+  --border: 30 10% 20%;
+  --input: 30 10% 20%;
+  --ring: 16 53% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/20 selection:text-primary;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Hide range slider defaults */
+input[type=range] {
+  -webkit-appearance: none;
+  @apply w-full h-1 bg-muted rounded-full outline-none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  @apply w-5 h-5 bg-primary rounded-full cursor-pointer shadow-md transition-transform hover:scale-110 active:scale-95;
+}
